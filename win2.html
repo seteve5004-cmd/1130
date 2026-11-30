@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윈도우 제어 함수 활용</title>
+</head>
+
+<script>
+    let timerID = null;
+    function startTimer(time) // 타이머 시작 함수
+    {
+        timerID = setTimout("load('https://naver.com')",time);
+        document.getElementById("link").title = "타이머가 작동 시작..");
+    }
+    function cancelTimer() //타미머 취소함수
+    {
+        if(timerID !=null) clearTimeout(timerID); // 타이머 중단
+    }
+    function load(url) {window.locatopn=url;}
+</script>
+<body> <br>
+    <img id = "link" src = img1.png onmouseover="startTimer(500)" onmouseout = "cancelTimer()">
+</body>
+</html>
